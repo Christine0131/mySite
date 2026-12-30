@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>鍾爾芹 | 資安合規與 AI 防護跨領域人才</title>
+    <meta name="description" content="鍾爾芹的個人網站：國立臺南大學國語文學系畢業，具備跨產業營運與合規整合背景，現正積極投入企業 AI 資安防護與資訊安全領域。">
+    <style>
+        /* =========================================
+           1. 設計變數與色彩系統 (Design Tokens)
+           ========================================= */
+        :root {
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-nav: rgba(248, 250, 252, 0.88);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --accent: #0f766e;       /* 沉穩青色：結合科技與人文 */
+            --accent-hover: #115e59;
+            --accent-light: #ccfbf1;
+            --border: #e2e8f0;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+            --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+            --radius: 16px;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg-main: #0b1120;
+            --bg-card: #1e293b;
+            --bg-nav: rgba(11, 17, 32, 0.88);
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --accent: #2dd4bf;
+            --accent-hover: #5eead4;
+            --accent-light: rgba(45, 212, 191, 0.15);
+            --border: #334155;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+        }
+
+        /* =========================================
+           2. 基礎重置與排版 (Reset & Base)
+           ========================================= */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.75;
+            transition: background-color var(--transition), color var(--transition);
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        section {
+            padding: 4rem 0;
+        }
+
+        /* =========================================
+           3. 導覽列 (Mobile-First Navbar)
+           ========================================= */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: var(--bg-nav);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .brand {
+            font-weight: 700;
+            font-size: 1.125rem;
+            letter-spacing: 0.05em;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .brand-dot {
+            width: 10px;
+            height: 10px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .theme-btn, .menu-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            background-color: var(--bg-card);
+            transition: var(--transition);
+        }
+
+        .theme-btn:hover, .menu-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .music-btn {
+            height: 40px;
+            padding: 0 0.875rem;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            background-color: var(--bg-card);
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .music-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .music-btn.playing {
+            border-color: var(--accent);
+            background-color: var(--accent-light);
+            color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-light);
+        }
+
+        .music-btn.playing .music-eq {
+            display: inline-flex;
+        }
+
+        .music-eq {
+            display: none;
+            align-items: flex-end;
+            gap: 2px;
+            height: 12px;
+            flex-shrink: 0;
+        }
+
+        .music-eq span {
+            width: 2.5px;
+            height: 100%;
+            background-color: currentColor;
+            border-radius: 2px;
+            animation: eqPulse 0.9s ease-in-out infinite;
+        }
+
+        .music-eq span:nth-child(2) {
+            animation-delay: 0.2s;
+            height: 60%;
+        }
+
+        .music-eq span:nth-child(3) {
+            animation-delay: 0.4s;
+            height: 80%;
+        }
+
+        @keyframes eqPulse {
+            0%, 100% { transform: scaleY(0.35); }
+            50% { transform: scaleY(1); }
+        }
+
+        .music-ticker {
+            width: 112px;
+            overflow: hidden;
+            white-space: nowrap;
+            font-size: 0.875rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            line-height: 1;
+            position: relative;
+        }
+
+        .music-ticker-track {
+            display: inline-flex;
+            gap: 1.75rem;
+            animation: tickerScroll 7s linear infinite;
+        }
+
+        .music-btn:not(.playing) .music-ticker-track {
+            animation-play-state: paused;
+            opacity: 0.7;
+        }
+
+        @keyframes tickerScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .nav-links {
+            display: none;
+            position: absolute;
+            top: 64px;
+            left: 0;
+            width: 100%;
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            flex-direction: column;
+            padding: 1rem 1.25rem;
+            gap: 0.75rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav-links.active {
+            display: flex;
+        }
+
+        .nav-links a {
+            padding: 0.5rem 0.75rem;
+            border-radius: 8px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background-color: var(--accent-light);
+            color: var(--accent);
+        }
+
+        /* =========================================
+           4. 首屏區塊 (Hero Section)
+           ========================================= */
+        .hero {
+            padding: 3.5rem 0 3rem;
+            position: relative;
+        }
+
+        .hero-layout {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2.25rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            width: 100%;
+        }
+
+        .hero-media {
+            width: 100%;
+            max-width: 280px;
+            flex-shrink: 0;
+        }
+
+        .hero-avatar-wrapper {
+            position: relative;
+            border-radius: 24px;
+            padding: 0.5rem;
+            background: linear-gradient(135deg, var(--accent-light), var(--bg-card));
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-md);
+        }
+
+        .hero-avatar {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            object-position: top center;
+            border-radius: 18px;
+            background-color: var(--bg-main);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.375rem 0.875rem;
+            background-color: var(--accent-light);
+            color: var(--accent);
+            border-radius: 999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero h1 {
+            font-size: 2.25rem;
+            line-height: 1.25;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            margin: 0 auto 1.75rem;
+            max-width: 680px;
+        }
+
+        .hero-cta {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            min-height: 48px;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: #ffffff;
+        }
+
+        [data-theme="dark"] .btn-primary {
+            color: #0b1120;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* =========================================
+           5. 區塊標題與卡片 (Section & Card)
+           ========================================= */
+        .section-header {
+            margin-bottom: 2rem;
+        }
+
+        .section-tag {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 0.375rem;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--accent);
+        }
+
+        /* 身份背景區塊 */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+
+        .about-text {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .about-highlights {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.875rem;
+            margin-top: 1.25rem;
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.875rem;
+            background-color: var(--bg-main);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .highlight-icon {
+            color: var(--accent);
+            flex-shrink: 0;
+            margin-top: 0.15rem;
+        }
+
+        .highlight-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            display: block;
+        }
+
+        .highlight-value {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+
+        /* =========================================
+           6. 職責貢獻 (Contributions Grid)
+           ========================================= */
+        .contrib-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+
+        .contrib-icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background-color: var(--accent-light);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.625rem;
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .metric-pill {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.25rem 0.75rem;
+            background-color: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.825rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        /* =========================================
+           7. 專業技能與篩選 (Skills & Filter)
+           ========================================= */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            border: 1px solid var(--border);
+            background-color: var(--bg-card);
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+        }
+
+        [data-theme="dark"] .filter-btn.active,
+        [data-theme="dark"] .filter-btn:hover {
+            color: #0b1120;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.875rem;
+        }
+
+        .tag {
+            font-size: 0.85rem;
+            padding: 0.35rem 0.75rem;
+            border-radius: 8px;
+            background-color: var(--bg-main);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+        }
+
+        .tag-target {
+            border-color: var(--accent);
+            background-color: var(--accent-light);
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* =========================================
+           7.5 作品集區塊 (Portfolio Section)
+           ========================================= */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .portfolio-card {
+            padding: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .portfolio-media {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background-color: var(--bg-main);
+            border-bottom: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .portfolio-media img,
+        .portfolio-media video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform var(--transition);
+        }
+
+        .portfolio-card:hover .portfolio-media img {
+            transform: scale(1.03);
+        }
+
+        .media-badge {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            padding: 0.25rem 0.625rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            background-color: rgba(15, 23, 42, 0.75);
+            color: #f8fafc;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            pointer-events: none;
+        }
+
+        .portfolio-body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .portfolio-body p {
+            flex: 1;
+        }
+
+        /* =========================================
+           8. 方向與合作期待 (Direction CTA)
+           ========================================= */
+        .contact-card {
+            background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-main) 100%);
+            border: 1px solid var(--accent);
+            border-radius: var(--radius);
+            padding: 2rem 1.5rem;
+            text-align: center;
+        }
+
+        .role-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.625rem;
+            margin: 1.25rem 0 1.75rem;
+        }
+
+        .role-pill {
+            padding: 0.45rem 1rem;
+            background-color: var(--accent-light);
+            color: var(--accent);
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .contact-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            max-width: 420px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.625rem;
+            margin-top: 1.25rem;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.55rem 1rem;
+            border-radius: 999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .social-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background-color: var(--accent-light);
+            transform: translateY(-1px);
+        }
+
+        /* 聯絡交流表單 */
+        .contact-form {
+            max-width: 640px;
+            margin: 2.25rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            text-align: left;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.375rem;
+        }
+
+        .form-group label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: border-color var(--transition), box-shadow var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-light);
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-submit-btn {
+            width: 100%;
+            margin-top: 0.25rem;
+        }
+
+        /* 頁尾 */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 2rem 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        .footer-socials {
+            display: flex;
+            justify-content: center;
+            gap: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-socials a {
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .footer-socials a:hover {
+            color: var(--accent);
+        }
+
+        /* 訊息提示框 (Toast) */
+        .toast {
+            position: fixed;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: var(--text-primary);
+            color: var(--bg-main);
+            padding: 0.75rem 1.25rem;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-md);
+            opacity: 0;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            z-index: 200;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* 捲動進場動畫 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================
+           9. 響應式斷點 (Tablet & Desktop)
+           ========================================= */
+        @media (min-width: 768px) {
+            section {
+                padding: 5rem 0;
+            }
+
+            .menu-btn {
+                display: none;
+            }
+
+            .nav-links {
+                display: flex;
+                position: static;
+                width: auto;
+                flex-direction: row;
+                background: transparent;
+                border: none;
+                padding: 0;
+                box-shadow: none;
+                gap: 0.25rem;
+            }
+
+            .hero {
+                padding: 5.5rem 0 4rem;
+            }
+
+            .hero-layout {
+                flex-direction: row;
+                justify-content: space-between;
+                text-align: left;
+                gap: 3.5rem;
+            }
+
+            .hero-content {
+                flex: 1;
+            }
+
+            .hero-subtitle {
+                margin: 0 0 1.75rem;
+            }
+
+            .hero-media {
+                max-width: 320px;
+            }
+
+            .hero h1 {
+                font-size: 3.25rem;
+            }
+
+            .hero-cta {
+                flex-direction: row;
+            }
+
+            .about-highlights {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .contrib-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .portfolio-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-card {
+                padding: 3rem 2rem;
+            }
+
+            .contact-actions {
+                flex-direction: row;
+                justify-content: center;
+                max-width: none;
+            }
+
+            .form-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 導覽列 -->
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="#top" class="brand">
+                <span class="brand-dot" aria-hidden="true"></span>
+                <span>鍾爾芹</span>
+            </a>
+
+            <nav class="nav-links" id="navLinks" aria-label="主要導覽">
+                <a href="#about">身份背景</a>
+                <a href="#contributions">職責貢獻</a>
+                <a href="#skills">專業技能</a>
+                <a href="#portfolio">作品集</a>
+                <a href="#contact">合作期待</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="music-btn" id="musicToggle" aria-label="暫停背景音樂" aria-pressed="true" title="播放 / 暫停背景音樂：未來座標">
+                    <svg id="musicIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 18V5l12-2v13"></path>
+                        <circle cx="6" cy="18" r="3"></circle>
+                        <circle cx="18" cy="16" r="3"></circle>
+                    </svg>
+                    <span class="music-eq" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                    </span>
+                    <span class="music-ticker" aria-hidden="true">
+                        <span class="music-ticker-track">
+                            <span>未來座標</span>
+                            <span>未來座標</span>
+                            <span>未來座標</span>
+                            <span>未來座標</span>
+                        </span>
+                    </span>
+                </button>
+                <button class="theme-btn" id="themeToggle" aria-label="切換深色或淺色模式" title="切換主題">
+                    <svg id="themeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <button class="menu-btn" id="menuToggle" aria-label="開啟選單" aria-expanded="false" aria-controls="navLinks">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- 首屏 Hero 區 -->
+        <section class="hero">
+            <div class="container hero-layout">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span>臺南優先 · 高雄次之</span>
+                    </div>
+                    <h1>鍾爾芹</h1>
+                    <p class="hero-subtitle">
+                        跨產業營運與合規整合背景，現正密集投入<strong>企業 AI 資安防護</strong>實戰培訓，以文字轉譯力與終端逆推思維，連結業務現場與資訊安全。
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#contact" class="btn btn-primary">查看職涯方向與交流</a>
+                        <a href="#skills" class="btn btn-outline">瀏覽資安與 AI 技能</a>
+                    </div>
+                </div>
+                <div class="hero-media">
+                    <div class="hero-avatar-wrapper">
+                        <img
+                            src="https://img.ai365.fans/cdn-cgi/image/width=1400,quality=90,format=auto/artworks/f0470f79-d06a-4700-a98c-e450d1da3836/wca0di7tlz.png"
+                            alt="鍾爾芹的個人形象照"
+                            class="hero-avatar"
+                            loading="eager"
+                            onerror="this.onerror=null; this.src='https://placehold.co/400x500/e2e8f0/0f766e?text=Profile+Photo';"
+                        >
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 職責貢獻 -->
+        <section id="contributions" class="reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Contributions</span>
+                    <h2 class="section-title">職責貢獻</h2>
+                </div>
+                <div class="contrib-grid">
+                    <article class="card">
+                        <div class="contrib-icon-box" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                        </div>
+                        <h3>營收與團隊落地</h3>
+                        <p>在寵物業入行第 2 個月即拿下全台（約 40 家分店）銷售前三，多次獲獎並帶動門店成長；晉升管理層後締造連續 3 個月業績 20% 成長，並維持後續向上節奏。</p>
+                        <span class="metric-pill">全台銷售前 3 · 連續 3 月成長 20%</span>
+                    </article>
+
+                    <article class="card">
+                        <div class="contrib-icon-box" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="m9 14 2 2 4-4"/></svg>
+                        </div>
+                        <h3>跨部門整合與合規推進</h3>
+                        <p>於傳產／科技業橫跨客戶合約與排程、產線溝通、設備採購、新聞稿、報表、環安規範檢核與人事規章，透過主動蒐集資訊與對齊標準，維持進出貨順暢與各項稽核達標。</p>
+                        <span class="metric-pill">跨部門對齊 · 稽核合規達標</span>
+                    </article>
+
+                    <article class="card">
+                        <div class="contrib-icon-box" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        </div>
+                        <h3>終端逆推與卡點排除</h3>
+                        <p>無論學程發表、參展或日常營運，皆以終端時程逆推里程碑，與利害關係人確認可行性並主動追蹤，確保問題不滯留。</p>
+                        <span class="metric-pill">里程碑控管 · 主動追蹤閉環</span>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 專業技能 -->
+        <section id="skills" class="reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Skills</span>
+                    <h2 class="section-title">專業技能</h2>
+                </div>
+
+                <!-- 技能分類篩選 -->
+                <div class="filter-bar" role="tablist" aria-label="技能分類篩選">
+                    <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">全部技能</button>
+                    <button class="filter-btn" data-filter="cyber" role="tab" aria-selected="false">資安與 AI 進修</button>
+                    <button class="filter-btn" data-filter="compliance" role="tab" aria-selected="false">合規與專案協作</button>
+                    <button class="filter-btn" data-filter="comm" role="tab" aria-selected="false">溝通與文件化</button>
+                </div>
+
+                <div class="skills-grid">
+                    <article class="card skill-card" data-category="cyber">
+                        <h3>資安與 AI 實戰進修</h3>
+                        <p>聚焦網路安全基礎與 AI 防護應用，並持續透過專案實作深化技術理解。</p>
+                        <div class="skill-tags">
+                            <span class="tag">Certified in Cybersecurity</span>
+                            <span class="tag">CompTIA AI Essentials</span>
+                            <span class="tag">CompTIA SecAI+（前導與實務）</span>
+                            <span class="tag">AI 資料分析</span>
+                            <span class="tag">AI Agent 實務</span>
+                            <span class="tag">AI 輔助資安專案開發（進修中）</span>
+                            <span class="tag tag-target">目標：iPAS 資訊安全工程師</span>
+                            <span class="tag tag-target">目標：CompTIA Security+</span>
+                        </div>
+                    </article>
+
+                    <article class="card skill-card" data-category="compliance">
+                        <h3>合規、專案與數據協作</h3>
+                        <p>具備實務稽核檢核與跨部門排程經驗，能協助團隊標準化作業與追蹤進度。</p>
+                        <div class="skill-tags">
+                            <span class="tag">法規／規章盤點</span>
+                            <span class="tag">環安與稽核檢核</span>
+                            <span class="tag">跨部門排程與採購對齊</span>
+                            <span class="tag">MS Excel 數據整理</span>
+                            <span class="tag">專案管理（PM）協作</span>
+                        </div>
+                    </article>
+
+                    <article class="card skill-card" data-category="comm">
+                        <h3>溝通與文件化</h3>
+                        <p>結合國文系文字優勢與教育學程轉譯力，將複雜規範轉化為清晰易懂的執行文件。</p>
+                        <div class="skill-tags">
+                            <span class="tag">合約與對外稿件撰寫</span>
+                            <span class="tag">教學式說明與規範轉譯</span>
+                            <span class="tag">高壓下的主動推進</span>
+                            <span class="tag">跨單位資源媒合</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 作品集 -->
+        <section id="portfolio" class="reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Portfolio</span>
+                    <h2 class="section-title">作品集</h2>
+                </div>
+                <div class="portfolio-grid">
+                    <!-- 圖片作品範例 1 -->
+                    <article class="card portfolio-card">
+                        <div class="portfolio-media">
+                            <span class="media-badge">圖片</span>
+                            <img
+                                src="https://placehold.co/800x450/0f766e/ffffff?text=AI+Security+Project"
+                                alt="AI 資安防護實戰專案截圖"
+                                loading="lazy"
+                                onerror="this.onerror=null; this.src='https://placehold.co/800x450/e2e8f0/0f766e?text=Image+Preview';"
+                            >
+                        </div>
+                        <div class="portfolio-body">
+                            <h3>作品標題一（圖片展示）</h3>
+                            <p>這裡可填寫專案背景、你在其中負責的任務（例如：合規盤點、AI Agent 流程設計或資料分析），以及最終達成的成果與效益。</p>
+                            <div class="skill-tags">
+                                <span class="tag">AI 資安防護</span>
+                                <span class="tag">專案協作</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 影片作品範例 2 -->
+                    <article class="card portfolio-card">
+                        <div class="portfolio-media">
+                            <span class="media-badge">影片</span>
+                            <!-- 將下方 src 替換成你的 .mp4 影片連結即可直接播放 -->
+                            <video
+                                controls
+                                preload="metadata"
+                                poster="https://placehold.co/800x450/1e293b/2dd4bf?text=Demo+Video+Cover"
+                            >
+                                <source src="" type="video/mp4">
+                                您的瀏覽器不支援內嵌影片播放。
+                            </video>
+                        </div>
+                        <div class="portfolio-body">
+                            <h3>作品標題二（影片展示）</h3>
+                            <p>適合放置系統操作 Demo、簡報錄影或自動化工具展示影片，並補充使用的工具與解決的痛點說明。</p>
+                            <div class="skill-tags">
+                                <span class="tag">實作 Demo</span>
+                                <span class="tag">自動化流程</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 圖片作品範例 3 -->
+                    <article class="card portfolio-card">
+                        <div class="portfolio-media">
+                            <span class="media-badge">圖片</span>
+                            <img
+                                src="https://placehold.co/800x450/334155/f8fafc?text=Compliance+%26+SOP"
+                                alt="合規規範轉譯與 SOP 文件範例"
+                                loading="lazy"
+                                onerror="this.onerror=null; this.src='https://placehold.co/800x450/e2e8f0/0f766e?text=Image+Preview';"
+                            >
+                        </div>
+                        <div class="portfolio-body">
+                            <h3>作品標題三（文件／圖表展示）</h3>
+                            <p>可放置環安規範檢核表、SOP 流程圖、新聞稿截圖或 Excel 數據分析儀表板等跨部門整合與文件化成果。</p>
+                            <div class="skill-tags">
+                                <span class="tag">合規文件化</span>
+                                <span class="tag">數據整理</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 方向與合作期待 -->
+        <section id="contact" class="reveal">
+            <div class="container">
+                <div class="contact-card">
+                    <span class="section-tag">Opportunities</span>
+                    <h2 class="section-title">方向與合作期待</h2>
+                    <p class="about-text" style="max-width: 640px; margin: 0.75rem auto 0;">
+                        目前正積極尋找資安與 AI 防護領域的<strong>實習或轉職機會（臺南優先、高雄次之）</strong>，歡迎招募團隊與業界先進交流。
+                    </p>
+                    <div class="role-list">
+                        <span class="role-pill">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                            <span>資安合規／稽核助理</span>
+                        </span>
+                        <span class="role-pill">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+                            <span>AI 資安專案／PM 協作</span>
+                        </span>
+                        <span class="role-pill">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                            <span>SOC／監控分析</span>
+                        </span>
+                    </div>
+                    <div class="contact-actions">
+                        <button class="btn btn-primary" id="copySummaryBtn">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            複製簡短自我介紹
+                        </button>
+                        <a href="#top" class="btn btn-outline">回到頁面頂端</a>
+                    </div>
+
+                    <div class="social-links" aria-label="社群媒體連結">
+                        <a href="https://www.facebook.com/prokoptsev.zakhar?locale=zh_TW" target="_blank" rel="noopener noreferrer" class="social-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                            <span>Facebook</span>
+                        </a>
+                        <a href="https://www.instagram.com/accounts/edit/" target="_blank" rel="noopener noreferrer" class="social-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                            <span>Instagram</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/erh-chin-chung-911781345" target="_blank" rel="noopener noreferrer" class="social-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                            <span>LinkedIn</span>
+                        </a>
+                    </div>
+
+                    <!-- 聯絡交流表單 -->
+                    <form class="contact-form" id="contactForm" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contactName">姓名 / 單位</label>
+                                <input type="text" id="contactName" name="name" class="form-control" placeholder="例如：王小姐 / 某某科技" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactEmail">電子郵件</label>
+                                <input type="email" id="contactEmail" name="email" class="form-control" placeholder="name@example.com" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMessage">訊息內容</label>
+                            <textarea id="contactMessage" name="message" class="form-control" placeholder="歡迎留下職缺資訊、合作想法或方便聯繫的時間..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary form-submit-btn">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                            送出交流訊息
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-socials" aria-label="頁尾社群連結">
+                <a href="https://www.facebook.com/prokoptsev.zakhar?locale=zh_TW" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.35rem;">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    <span>Facebook</span>
+                </a>
+                <a href="https://www.instagram.com/accounts/edit/" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.35rem;">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                    <span>Instagram</span>
+                </a>
+                <a href="https://www.linkedin.com/in/erh-chin-chung-911781345" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.35rem;">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                    <span>LinkedIn</span>
+                </a>
+            </div>
+            <p>© <span id="currentYear">2026</span> 鍾爾芹 · 本頁採用原生 HTML / CSS / JavaScript 建置</p>
+        </div>
+    </footer>
+
+    <!-- 提示訊息框 -->
+    <div class="toast" id="toast" role="status" aria-live="polite">已複製到剪貼簿</div>
+
+    <!-- 背景音樂 -->
+    <audio id="bgMusic" src="https://img.ai365.fans/artworks/f0470f79-d06a-4700-a98c-e450d1da3836/qa2l1ubfw4h.mp3" loop autoplay preload="auto"></audio>
+
+    <script>
+        (function () {
+            // 1. 年份自動更新
+            const yearEl = document.getElementById('currentYear');
+            if (yearEl) {
+                yearEl.textContent = new Date().getFullYear();
+            }
+
+            // 2.5 背景音樂播放 / 暫停切換（預設自動開啟 + 未來座標跑馬字幕）
+            const bgMusic = document.getElementById('bgMusic');
+            const musicToggle = document.getElementById('musicToggle');
+            const musicIcon = document.getElementById('musicIcon');
+            let userPausedMusic = false;
+
+            function updateMusicUI(isPlaying) {
+                musicToggle.classList.toggle('playing', isPlaying);
+                musicToggle.setAttribute('aria-pressed', isPlaying);
+                musicToggle.setAttribute('aria-label', isPlaying ? '暫停背景音樂：未來座標' : '播放背景音樂：未來座標');
+                if (isPlaying) {
+                    musicIcon.innerHTML = '<path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle>';
+                } else {
+                    musicIcon.innerHTML = '<path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle><line x1="2" y1="2" x2="22" y2="22"></line>';
+                }
+            }
+
+            function tryAutoPlayMusic() {
+                if (!bgMusic || userPausedMusic) return;
+                bgMusic.play().then(() => {
+                    updateMusicUI(true);
+                }).catch(() => {
+                    // 瀏覽器阻擋無互動自動播放時，先顯示待機狀態並等待首次互動補播
+                    updateMusicUI(false);
+                });
+            }
+
+            if (bgMusic && musicToggle) {
+                bgMusic.volume = 0.5;
+                updateMusicUI(false);
+                tryAutoPlayMusic();
+
+                const unlockAudioOnce = () => {
+                    if (!userPausedMusic && bgMusic.paused) {
+                        tryAutoPlayMusic();
+                    }
+                    document.removeEventListener('pointerdown', unlockAudioOnce);
+                    document.removeEventListener('keydown', unlockAudioOnce);
+                };
+                document.addEventListener('pointerdown', unlockAudioOnce, { passive: true });
+                document.addEventListener('keydown', unlockAudioOnce);
+
+                musicToggle.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (bgMusic.paused) {
+                        userPausedMusic = false;
+                        bgMusic.play().then(() => {
+                            updateMusicUI(true);
+                            showToast('背景音樂「未來座標」已開啟');
+                        }).catch(() => {
+                            updateMusicUI(false);
+                            showToast('無法播放背景音樂，請確認網路或瀏覽器設定');
+                        });
+                    } else {
+                        userPausedMusic = true;
+                        bgMusic.pause();
+                        updateMusicUI(false);
+                        showToast('背景音樂「未來座標」已暫停');
+                    }
+                });
+            }
+
+            // 3. 手機版選單開關
+            const menuToggle = document.getElementById('menuToggle');
+            const navLinks = document.getElementById('navLinks');
+
+            menuToggle.addEventListener('click', () => {
+                const isOpen = navLinks.classList.toggle('active');
+                menuToggle.setAttribute('aria-expanded', isOpen);
+            });
+
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    menuToggle.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            // 4. 專業技能篩選功能
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const skillCards = document.querySelectorAll('.skill-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const filter = btn.dataset.filter;
+                    filterBtns.forEach(b => {
+                        b.classList.remove('active');
+                        b.setAttribute('aria-selected', 'false');
+                    });
+                    btn.classList.add('active');
+                    btn.setAttribute('aria-selected', 'true');
+
+                    skillCards.forEach(card => {
+                        if (filter === 'all' || card.dataset.category === filter) {
+                            card.classList.remove('hidden');
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            // 5. 複製自我介紹摘要功能
+            const copyBtn = document.getElementById('copySummaryBtn');
+            const toast = document.getElementById('toast');
+
+            function showToast(message) {
+                toast.textContent = message;
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 2500);
+            }
+
+            copyBtn.addEventListener('click', () => {
+                const summary = '鍾爾芹｜國立臺南大學國文系畢業，具備跨產業營運與合規整合背景，現正參加「企業 AI 資安防護實戰人才養成班＿高雄班」。目標取得 iPAS 資訊安全工程師與 CompTIA Security+，關注資安合規/稽核助理、AI 資安專案/PM 協作、SOC/監控分析等機會（臺南優先、高雄次之）。';
+                const tempInput = document.createElement('textarea');
+                tempInput.value = summary;
+                tempInput.style.position = 'fixed';
+                tempInput.style.opacity = '0';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('已複製鍾爾芹的簡短自我介紹');
+                } catch (err) {
+                    showToast('複製失敗，請手動選取內容');
+                }
+                document.body.removeChild(tempInput);
+            });
+
+            // 6. 捲動進場動畫 (Intersection Observer)
+            const reveals = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries, obs) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12 });
+
+                reveals.forEach(el => observer.observe(el));
+            } else {
+                reveals.forEach(el => el.classList.add('visible'));
+            }
+
+            // 7. 聯絡交流表單前端驗證與送出回饋
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const name = document.getElementById('contactName').value.trim();
+                    const email = document.getElementById('contactEmail').value.trim();
+                    const message = document.getElementById('contactMessage').value.trim();
+
+                    if (!name || !email || !message) {
+                        showToast('請完整填寫姓名、電子郵件與訊息內容');
+                        return;
+                    }
+
+                    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailPattern.test(email)) {
+                        showToast('請輸入有效的電子郵件格式');
+                        return;
+                    }
+
+                    // 目前為前端展示，清空表單並顯示成功提示
+                    contactForm.reset();
+                    showToast('感謝您的來信！訊息已成功送出（前端展示）');
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
